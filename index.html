@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Daily Dashboard</title>
+    <!-- 폰트 로드: Pretendard -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+    <!-- 아이콘 로드: Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- 커스텀 스타일 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- 헤더 섹션 -->
+        <header class="header glass-panel">
+            <div class="greeting">
+                <h1 id="greeting-text">좋은 아침입니다!</h1>
+                <p id="current-date">로딩 중...</p>
+            </div>
+            <div class="time-display">
+                <h2 id="current-time">00:00</h2>
+            </div>
+        </header>
+
+        <!-- 메인 그리드 -->
+        <main class="widget-grid">
+            <!-- 날씨 위젯 -->
+            <section class="widget glass-panel widget-weather">
+                <div class="widget-header">
+                    <h3><i class="ph ph-sun"></i> 날씨</h3>
+                </div>
+                <div class="widget-content weather-content">
+                    <div class="weather-main">
+                        <i class="ph-fill ph-cloud-sun weather-icon"></i>
+                        <span class="temperature">24°C</span>
+                    </div>
+                    <div class="weather-details">
+                        <p>서울, 대한민국</p>
+                        <p>대체로 맑음 • 체감 25°C</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 경제 지표 위젯 -->
+            <section class="widget glass-panel widget-economy">
+                <div class="widget-header">
+                    <h3><i class="ph ph-trend-up"></i> 주요 경제 지표</h3>
+                </div>
+                <div class="widget-content">
+                    <ul class="indicator-list">
+                        <li>
+                            <span class="label">KOSPI</span>
+                            <span class="value up">2,750.45 <i class="ph ph-caret-up"></i></span>
+                        </li>
+                        <li>
+                            <span class="label">S&P 500</span>
+                            <span class="value up">5,200.12 <i class="ph ph-caret-up"></i></span>
+                        </li>
+                        <li>
+                            <span class="label">USD/KRW 환율</span>
+                            <span class="value down">1,335.50 <i class="ph ph-caret-down"></i></span>
+                        </li>
+                        <li>
+                            <span class="label">비트코인</span>
+                            <span class="value up">94,500,000 <i class="ph ph-caret-up"></i></span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 오늘의 일정 위젯 -->
+            <section class="widget glass-panel widget-schedule">
+                <div class="widget-header">
+                    <h3><i class="ph ph-calendar-check"></i> 오늘의 일정</h3>
+                </div>
+                <div class="widget-content">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="time">10:00 AM</div>
+                            <div class="event">
+                                <h4>팀 주간 회의</h4>
+                                <p>온라인 (Zoom)</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time">01:00 PM</div>
+                            <div class="event">
+                                <h4>클라이언트 미팅</h4>
+                                <p>강남역 인근 커피숍</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time">04:30 PM</div>
+                            <div class="event">
+                                <h4>프로젝트 리뷰</h4>
+                                <p>사무실 3층 회의실</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 경제 일정 위젯 -->
+            <section class="widget glass-panel widget-events">
+                <div class="widget-header">
+                    <h3><i class="ph ph-megaphone"></i> 주요 경제 일정</h3>
+                </div>
+                <div class="widget-content">
+                    <ul class="event-list">
+                        <li>
+                            <div class="event-date">오늘 21:30</div>
+                            <div class="event-desc">
+                                <strong>미국 소비자물가지수(CPI) 발표</strong>
+                                <span class="badge high-impact">중요</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="event-date">내일 03:00</div>
+                            <div class="event-desc">
+                                <strong>FOMC 금리 결정</strong>
+                                <span class="badge high-impact">중요</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="event-date">15일 10:00</div>
+                            <div class="event-desc">
+                                <strong>중국 소매판매액 발표</strong>
+                                <span class="badge medium-impact">보통</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 나의 할일 위젯 -->
+            <section class="widget glass-panel widget-todo">
+                <div class="widget-header">
+                    <h3><i class="ph ph-check-square-offset"></i> 나의 할일</h3>
+                    <span class="todo-counter" id="todo-count">0/0</span>
+                </div>
+                <div class="widget-content">
+                    <form id="todo-form" class="todo-form">
+                        <input type="text" id="todo-input" placeholder="새로운 할일을 입력하세요..." autocomplete="off">
+                        <button type="submit" class="btn-add"><i class="ph ph-plus"></i></button>
+                    </form>
+                    <ul id="todo-list" class="todo-list">
+                        <!-- JavaScript를 통해 동적으로 로드됩니다 -->
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 스크립트 로드 -->
+    <script src="script.js"></script>
+</body>
+</html>
